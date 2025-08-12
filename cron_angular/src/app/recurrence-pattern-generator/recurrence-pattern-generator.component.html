@@ -1,32 +1,46 @@
-<div class="recurrence-form">
-    <label for = "recurrencePattern">Recurrence Pattern</label>
-    <select [(ngModel)]="pattern" (change)="onPatternChange($any($event.target).value)">
+<div class="recurrence-generator">
+  <h3>Recurrence Pattern Generator</h3>
+  
+  <div class="pattern-selection">
+    <label for="patternSelect">Pattern Type:</label>
+    <select id="patternSelect" [(ngModel)]="pattern" (ngModelChange)="onPatternChange($event)">
       <option value="daily">Daily</option>
       <option value="weekly">Weekly</option>
       <option value="monthly">Monthly</option>
     </select>
-  
-    <label for = "timeInput">Time</label>
-    <input type="time" [(ngModel)]="time" (change)="onTimeChange($any($event.target).value)" />
-  
-    <div *ngIf="pattern === 'weekly'">
-      <label for="daysOfWeek">Days of Week</label>
-      <div *ngFor="let day of weekdays">
-        <input type="checkbox" [id]="day" [checked]="selectedDays[day]" (change)="toggleDay(day)" />
-        <label [for]="day">{{ day | titlecase }}</label>
+  </div>
+
+  <div class="time-selection">
+    <label for="timeInput">Time:</label>
+    <input id="timeInput" type="time" [(ngModel)]="time" (ngModelChange)="onTimeChange($event)" />
+  </div>
+
+  <!-- Weekly Pattern Fields -->
+  <div class="weekly-fields" *ngIf="pattern === 'weekly'">
+    <label>Days of Week:</label>
+    <div class="weekday-checkboxes">
+      <div class="weekday-item" *ngFor="let day of getDaysKeys()">
+        <input 
+          type="checkbox" 
+          [id]="day" 
+          [checked]="selectedDays[day]"
+          (change)="toggleDay(day)"
+        />
+        <label [for]="day">{{ capitalize(day) }}</label>
       </div>
     </div>
-  
-    <div *ngIf="pattern === 'monthly'">
-      <label for = "dayOfMonth">Day of Month</label>
-      <select [(ngModel)]="date" (change)="onDateChange($any($event.target).value)">
-        <option *ngFor="let d of [].constructor(31); let i = index" [value]="i+1">{{ i+1 }}</option>
-      </select>
-    </div>
-  
-    <div class="description">
-      <h4>Generated Description:</h4>
-      <p>{{ description }}</p>
-    </div>
+  </div>
+
+  <!-- Monthly Pattern Fields -->
+  <div class="monthly-fields" *ngIf="pattern === 'monthly'">
+    <label for="dayOfMonthSelect">Day of Month:</label>
+    <select id="dayOfMonthSelect" [(ngModel)]="date" (ngModelChange)="onDateChange($event)">
+      <option *ngFor="let day of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]" [value]="day">{{ day }}</option>
+    </select>
+  </div>
+
+  <div class="description">
+    <h4>Generated Description:</h4>
+    <p>{{ description }}</p>
+  </div>
 </div>
-  

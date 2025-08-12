@@ -15,64 +15,51 @@ export class CronExpressionEvaluatorComponent {
   activeFields = { seconds: false, minutes: false, hours: false, days: false, month: false, dayOfWeek: false };
 
   onCronChange(value: string | Event) {
+    if (typeof value === 'string') {
+      this.cronExpression = value;
+      this.parseCronExpression(value);
+    }
+  }
 
-/*
+  parseCronExpression(expression: string) {
+    // Reset all fields to default
+    this.resetFields();
+    
+    if (!expression || expression.trim() === '') {
+      return;
+    }
 
-Create Cron Expression Parsing function that has the following functionalities.
+    // Trim extra spaces and split by whitespace
+    const parts = expression.trim().split(/\s+/);
+    
+    // Check if we have exactly 6 parts for a complete cron expression
+    if (parts.length !== 6) {
+      return;
+    }
 
-1. Renders cron expression input field
+    // Parse each field
+    this.parseField(parts[0], 'seconds');
+    this.parseField(parts[1], 'minutes');
+    this.parseField(parts[2], 'hours');
+    this.parseField(parts[3], 'days');
+    this.parseField(parts[4], 'month');
+    this.parseField(parts[5], 'dayOfWeek');
+  }
 
-2. Parses and displays individual cron fields accurately
+  private parseField(value: string, field: keyof typeof this.cronFields) {
+    const trimmedValue = value.trim();
+    
+    if (trimmedValue === '*' || trimmedValue === '?') {
+      this.cronFields[field] = '*';
+      this.activeFields[field] = false;
+    } else {
+      this.cronFields[field] = trimmedValue;
+      this.activeFields[field] = true;
+    }
+  }
 
-Example:
-Input: '0 15 12 1 JAN MON'
-Output:
-Seconds: 0 (active)
-Minutes: 15 (active)
-Hours: 12 (active)
-Days: 1 (active)
-Month: JAN (active)
-Day of Week: MON (active)
-
-3. Handles default values appropriately when * is used
-
-Example:
-Input: '* * * * * *'
-Output:
-Seconds: *
-Minutes: *
-Hours: *
-Days: *
-Month: *
-Day of Week: *
-
-4. Resets all fields gracefully when an invalid cron expression is detected (e.g., incorrect number of parts)
-
-Example:
-Input: '0 15 12 1 JAN'
-Output:
-Seconds: *
-Minutes: *
-Hours: *
-Days: *
-Month: *
-Day of Week: *
-
-5. Trims extra spaces and still parses the expression correctly
-
-Example:
-Input: '    0    15   12    1    JAN    MON   '
-Output:
-Seconds: 0 (active)
-Minutes: 15 (active)
-Hours: 12 (active)
-Days: 1 (active)
-Month: JAN (active)
-Day of Week: MON (active)
-
-NOTE: You are free to implement the task in any other way as well but shouldn't be hardcoded.
-
-*/
-
+  private resetFields() {
+    this.cronFields = { seconds: '*', minutes: '*', hours: '*', days: '*', month: '*', dayOfWeek: '*' };
+    this.activeFields = { seconds: false, minutes: false, hours: false, days: false, month: false, dayOfWeek: false };
   }
 }

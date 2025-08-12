@@ -1,111 +1,94 @@
-.App {
-    text-align: center;
-    font-family: Arial, sans-serif;
-  }
-  
-  .App-header {
-    background-color: #282c34;
-    padding: 20px;
-    color: white;
-  }
-  
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-  
-  .cron-inputs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  
-  .cron-field {
-    width: 30%;
-    margin-bottom: 15px;
-  }
-  
-  .cron-field input {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-  
-  .cron-field label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-  }
-  
-  .field-indicator {
-    margin-top: 5px;
-    font-size: 12px;
-    color: green;
-    height: 15px;
-  }
-  
-  .recurrence-form {
-    text-align: left;
-    border: 1px solid #ddd;
-    padding: 20px;
-    border-radius: 5px;
-    margin-top: 20px;
-  }
-  
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-  }
-  
-  .form-group select {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-  
-  .description {
-    margin-top: 20px;
-    padding: 10px;
-    background-color: #f5f5f5;
-    border-radius: 4px;
-    text-align: left;
-  }
-  
-  .days-selection {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  
-  .day-checkbox {
-    display: flex;
-    align-items: center;
-  }
-  
-  .day-checkbox input {
-    margin-right: 5px;
-  }
-  
-  .time-input {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-  
-  .date-input {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
+.recurrence-generator {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.recurrence-generator h3 {
+  margin: 0 0 1.5rem 0;
+  color: #333;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 0.5rem;
+}
+
+.pattern-selection,
+.time-selection,
+.weekly-fields,
+.monthly-fields {
+  margin-bottom: 1.5rem;
+}
+
+.recurrence-generator label {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.recurrence-generator select,
+.recurrence-generator input[type="time"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.recurrence-generator select:focus,
+.recurrence-generator input[type="time"]:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.weekday-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.weekday-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weekday-item input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.weekday-item label {
+  margin: 0;
+  font-weight: 500;
+  color: #555;
+}
+
+.description {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.description h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.description p {
+  margin: 0;
+  color: #667eea;
+  font-weight: 500;
+  font-size: 1rem;
+}
